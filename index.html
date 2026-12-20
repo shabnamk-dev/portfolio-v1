@@ -1,0 +1,635 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shabnam Ali Ahmed Khan</title>
+<meta name="claude:search" content="Personal portfolio of a software engineering student and future game developer, in red and black with handwritten notes. Lists full-stack projects such as a two-factor voting system, a research paper on difficulty adjustment in games, skills and contact links. Has a light and dark toggle and a small bug-squashing game on the home screen.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: a personal page, not a template. Big first-person intro, a tilted game card with a hard red shadow, handwritten margin notes, and projects that each get their own shape. */
+:root {
+  --bg: #0f0b0b;
+  --card: #181213;
+  --line: #3a2d2f;
+  --fg: #f2ece9;
+  --muted: #a89c9a;
+  --red: #e8212f;
+  --red-text: #ff5c68;
+  --on-red: #ffffff;
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f7f4f4;
+    --card: #ffffff;
+    --line: #d6c9ca;
+    --fg: #1a1112;
+    --muted: #65595b;
+    --red: #d41424;
+    --red-text: #c10f1e;
+    --on-red: #ffffff;
+    --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f7f4f4;
+  --card: #ffffff;
+  --line: #d6c9ca;
+  --fg: #1a1112;
+  --muted: #65595b;
+  --red: #d41424;
+  --red-text: #c10f1e;
+  --on-red: #ffffff;
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--noise);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 56px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--bg);
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red-text); outline-offset: 3px; border-radius: 3px; }
+p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.025em; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+.hand { font-family: var(--hand); font-weight: 700; color: var(--red-text); font-size: 1.55rem; line-height: 1.1; }
+.tlink { text-decoration: underline; text-decoration-color: var(--red-text); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.tlink:hover { text-decoration-thickness: 4px; }
+.scribble { fill: none; stroke: var(--red-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the squiggle under a word */
+.uw { position: relative; display: inline-block; }
+.uw svg { position: absolute; left: -2%; bottom: -0.16em; width: 104%; height: 0.24em; overflow: visible; }
+.uw .scribble { stroke-width: 5; vector-effect: non-scaling-stroke; }
+
+/* header */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 9;
+  background: var(--bg);
+  border-bottom: 2px dashed var(--line);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 58px; }
+.mark { font-family: var(--display); font-weight: 800; font-size: 21px; letter-spacing: -0.03em; text-decoration: none; }
+.mark b { color: var(--red-text); font-weight: 800; }
+nav { display: flex; align-items: center; gap: clamp(12px, 3vw, 30px); min-width: 0; }
+nav a { font-size: 15px; text-decoration: none; }
+nav a:hover { color: var(--red-text); }
+.toggle { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; background: transparent; color: var(--fg); border: 2px solid var(--line); border-radius: 50%; cursor: pointer; }
+.toggle:hover { border-color: var(--red); color: var(--red-text); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; padding-block: 72px 56px; align-items: start; }
+.hero h1 { font-weight: 800; font-size: clamp(3.1rem, 8.6vw, 6.2rem); line-height: 0.98; }
+.fullname { margin-top: 18px; color: var(--muted); font-size: 15px; }
+.role { margin-top: 28px; font-family: var(--display); font-weight: 700; font-size: clamp(1.45rem, 3.2vw, 2.1rem); letter-spacing: -0.02em; line-height: 1.15; }
+.role .hand { display: inline-block; transform: rotate(-6deg); margin-left: 8px; font-size: 1.15em; }
+.intro { margin-top: 20px; max-width: 46ch; color: var(--muted); }
+.intro + .intro { margin-top: 12px; }
+.note { display: flex; gap: 6px; align-items: flex-start; margin-top: 30px; transform: rotate(-1.5deg); max-width: 32ch; }
+.note svg { flex: none; width: 48px; height: 44px; margin-top: 2px; }
+.textlinks { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; font-weight: 500; }
+
+/* game */
+.gamebox { position: relative; padding-top: 44px; }
+.gamenote { position: absolute; top: 0; left: 6px; display: flex; align-items: flex-end; gap: 4px; transform: rotate(-3deg); }
+.gamenote svg { width: 44px; height: 40px; }
+.game { background: var(--card); border: 2px solid var(--fg); border-radius: 6px; padding: 14px; box-shadow: 8px 8px 0 var(--red); transform: rotate(1.3deg); min-width: 0; }
+.hud { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); padding-bottom: 10px; }
+.hud b { color: var(--fg); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stage { position: relative; height: 270px; border: 2px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--bg); touch-action: manipulation; }
+.stage canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 16px; background: color-mix(in srgb, var(--bg) 84%, transparent); }
+.overlay[hidden] { display: none; }
+.overlay h3 { font-size: 2rem; font-weight: 800; }
+.overlay p { color: var(--muted); font-size: 15px; max-width: 28ch; }
+.btn { display: inline-block; text-decoration: none; font: 700 15px var(--body); padding: 11px 20px; border: 2px solid var(--fg); border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; }
+.btn:hover { background: var(--fg); color: var(--bg); }
+.btn.red { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.btn.red:hover { filter: brightness(1.12); background: var(--red); color: var(--on-red); }
+
+/* sections */
+section { padding-top: 104px; }
+section > h2, .sec-title { font-weight: 800; font-size: clamp(2.2rem, 5.4vw, 3.6rem); line-height: 1.02; }
+
+/* 2FA */
+.work-1 { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr); gap: 64px; margin-top: 44px; align-items: start; }
+.project h3 { font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.05; }
+.project p { margin-top: 14px; max-width: 60ch; }
+.project p.dim { color: var(--muted); }
+.built { margin-top: 16px; font-size: 15px; color: var(--muted); }
+.built b { color: var(--fg); font-weight: 700; }
+.plink { display: inline-block; margin-top: 18px; font-weight: 700; }
+.plinks { display: flex; flex-wrap: wrap; gap: 0 26px; }
+
+/* screenshots */
+.shot { margin: 0; min-width: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 2px solid var(--fg); border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 var(--line); }
+.shot figcaption { margin-top: 16px; font-size: 1.4rem; }
+.shot.main { transform: rotate(2deg); margin-top: 10px; }
+.shot.main img { box-shadow: 8px 8px 0 var(--red); }
+.work-1 .shots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 36px; margin-top: 24px; }
+.shots .shot:nth-child(1) { transform: rotate(-1.4deg); }
+.shots .shot:nth-child(2) { transform: rotate(1deg); }
+.shots .shot:nth-child(3) { transform: rotate(-0.8deg); }
+
+/* Last Seen Live */
+.lsl { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; margin-top: 112px; margin-left: clamp(0px, 6vw, 72px); align-items: end; }
+.pull { font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 6.4vw, 4.6rem); line-height: 1.02; letter-spacing: -0.035em; }
+.hl { background: linear-gradient(transparent 52%, var(--red) 52% 90%, transparent 90%); color: var(--fg); padding: 0 0.12em; margin-inline: -0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* write-ups coming */
+.pair { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 112px; margin-right: clamp(0px, 8vw, 110px); }
+.pair .hand { position: absolute; top: -40px; right: 0; transform: rotate(2deg); }
+.pair h3 { font-weight: 800; font-size: 1.7rem; line-height: 1.1; }
+.pair p { margin-top: 8px; color: var(--muted); }
+.pair a { display: inline-block; margin-top: 10px; font-weight: 700; }
+
+/* EchoCare */
+.echo { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr); gap: 56px; margin-top: 112px; align-items: center; }
+.stickers { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 14px; justify-content: center; }
+.stickers li { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; padding: 8px 20px; border: 2px solid var(--fg); border-radius: 999px; background: var(--card); transform: rotate(-4deg); box-shadow: 4px 4px 0 var(--line); }
+.stickers li:nth-child(2) { transform: rotate(3deg); }
+.stickers li:nth-child(3) { transform: rotate(-2deg); background: var(--red); border-color: var(--red); color: var(--on-red); box-shadow: 4px 4px 0 var(--fg); }
+.stickers li:nth-child(4) { transform: rotate(5deg); }
+.stickers li:nth-child(5) { transform: rotate(-5deg); }
+.stickers li:nth-child(6) { transform: rotate(2deg); }
+.project .tagline { margin-top: 4px; }
+.pair.single { grid-template-columns: minmax(0, 1fr); max-width: 46ch; margin-right: 0; margin-top: 104px; }
+.pair.single .hand { right: auto; left: 0; }
+
+.ali { margin-top: 112px; margin-left: clamp(0px, 10vw, 140px); max-width: 62ch; }
+
+/* photo */
+.me { margin: 0 0 32px; display: flex; align-items: flex-end; gap: 10px; }
+.me-photo { width: 176px; height: 176px; flex: none; border: 3px solid var(--fg); border-radius: 50%; overflow: hidden; box-shadow: 7px 7px 0 var(--red); transform: rotate(-3deg); background: var(--card); }
+.me-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.me .hand { transform: rotate(4deg); margin-bottom: 18px; }
+
+/* smaller things */
+.small { margin-top: 112px; }
+.small h3 { font-weight: 800; font-size: 1.6rem; }
+.small ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 16px; max-width: 70ch; }
+.small li { padding-left: 1.4em; text-indent: -1.4em; color: var(--muted); }
+.small li::before { content: "\2192\00a0\00a0"; color: var(--red-text); text-indent: 0; font-weight: 700; }
+.small li b { color: var(--fg); font-weight: 700; }
+
+/* games */
+.games { max-width: 62ch; margin-top: 24px; }
+.games p + p { margin-top: 14px; }
+.games .muted { color: var(--muted); }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; margin-top: 32px; align-items: start; }
+.about p { max-width: 54ch; }
+.about p + p { margin-top: 14px; }
+.about h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 14px; }
+.skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.skills li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+.skills b { font-weight: 700; color: var(--red-text); }
+.school { margin-top: 28px; }
+.school p { margin-top: 0 !important; color: var(--muted); font-size: 15px; }
+.school p + p { margin-top: 8px !important; }
+.school b { color: var(--fg); font-weight: 700; }
+
+/* contact */
+.contact h2 { font-weight: 800; font-size: clamp(4rem, 15vw, 9rem); line-height: 0.95; letter-spacing: -0.045em; }
+.mailrow { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-top: 32px; }
+.mailrow code { font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 4.4vw, 2.1rem); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.copy { font: 700 14px var(--body); background: transparent; color: var(--fg); border: 2px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.copy:hover { border-color: var(--red); }
+.mailnote { display: inline-block; transform: rotate(-3deg); margin-top: 10px; }
+footer { margin-top: 96px; padding-top: 20px; border-top: 2px dashed var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+
+@media (max-width: 880px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 44px 24px; }
+  .game { transform: none; }
+  .work-1, .lsl, .about, .echo { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .lsl { margin-left: 0; margin-top: 88px; }
+  .echo { margin-top: 88px; }
+  .ali { margin-left: 0; margin-top: 88px; }
+  .pair { grid-template-columns: minmax(0, 1fr); margin-right: 0; margin-top: 96px; gap: 32px; }
+  .pair .hand { top: -38px; }
+  section { padding-top: 84px; }
+  .small { margin-top: 88px; }
+}
+@media (max-width: 480px) {
+  .skills li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav { gap: 12px; }
+  nav a { font-size: 14px; }
+  .mark { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Back to the top">shabnam<b>.</b></a>
+    <nav aria-label="Sections">
+      <a href="#work">work</a>
+      <a href="#games">games</a>
+      <a href="#about">about</a>
+      <a href="#contact">say hi</a>
+      <button class="toggle" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>Hi, I'm <span class="uw">Shabnam<svg viewBox="0 0 180 18" preserveAspectRatio="none" aria-hidden="true"><path class="scribble" d="M2 11 C 28 3, 52 17, 84 8 S 138 13, 178 5"/></svg></span>.</h1>
+      <p class="fullname">Shabnam Ali Ahmed Khan, Mumbai</p>
+      <p class="role">Software engineer and game developer<span class="hand">soon!</span></p>
+      <p class="intro">I'm a computer science student. So far I've built full-stack web apps in Python and JavaScript, and the part I enjoy most is making them hard to break into.</p>
+      <p class="intro">Games are the next thing I want to learn properly.</p>
+      <div class="note">
+        <svg viewBox="0 0 60 50" aria-hidden="true"><path class="scribble" d="M6 6 C 8 28, 26 42, 52 40"/><path class="scribble" d="M43 31 L53 40 L41 46"/></svg>
+        <p class="hand">looking for a 3-month software engineering internship, remote if possible</p>
+      </div>
+      <div class="textlinks">
+        <a class="tlink" href="#work">What I've built</a>
+        <a class="tlink" href="https://github.com/shabnamk-dev" target="_blank" rel="noopener">GitHub</a>
+        <a class="tlink" href="https://www.linkedin.com/in/shabnam-khan-836602396/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="gamebox">
+      <div class="gamenote">
+        <p class="hand">bored? squash some bugs</p>
+        <svg viewBox="0 0 60 50" aria-hidden="true" style="transform: scaleY(-1) rotate(-20deg)"><path class="scribble" d="M6 6 C 8 28, 26 42, 52 40"/><path class="scribble" d="M43 31 L53 40 L41 46"/></svg>
+      </div>
+      <div class="game" aria-label="Bug squashing mini-game">
+        <div class="hud">
+          <span>squashed <b id="gScore">0</b></span>
+          <span>time <b id="gTime">20.0</b></span>
+          <span>best <b id="gBest">0</b></span>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="game" aria-label="Game area: click or tap the bugs before they escape"></canvas>
+          <div class="overlay" id="gOverlay">
+            <h3 id="gTitle">Squash the bugs</h3>
+            <p id="gText">Click or tap each bug before it gets away. You have 20 seconds.</p>
+            <button class="btn red" id="gStart" type="button">Start</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <h2>Things I've built</h2>
+
+    <article class="project work-1">
+      <div>
+        <h3>2FA Voting System</h3>
+        <p>A voting site where you have to prove who you are twice. After logging in, voters and admins pick how they want to verify: a code from an authenticator app, a QR code challenge, a tap to approve on a device they already trust, or a passkey that uses the biometrics on their phone or laptop.</p>
+        <p class="dim">I led the team of three (me, Ethan and Swarnal) and planned the architecture. Along the way I found a login bypass that lived entirely in the browser and fixed it by switching to proper session cookies. I also built the admin dashboard: managing candidates, opening and closing the election, and a log of failed logins, failed 2FA attempts and locked accounts. Every vote, abstentions included, gets its own receipt code.</p>
+        <p class="built"><b>Built with</b> Python, Flask, React and SQLite.</p>
+        <a class="plink tlink" href="https://github.com/shabnamk-dev/2fa-voting-system" target="_blank" rel="noopener">Read the code on GitHub</a>
+      </div>
+      <figure class="shot main">
+          <img src="voting-2fa-methods.jpg" width="880" height="791" alt="Manage 2FA Authentication Methods screen listing four methods: authenticator app, QR code login, trusted device approval and platform biometrics, each with a Set up button" loading="lazy">
+          <figcaption class="hand">you choose how to verify</figcaption>
+        </figure>
+      <div class="shots">
+        <figure class="shot">
+          <img src="voting-dashboard.jpg" width="880" height="787" alt="Voter dashboard showing an election with a Cast ballot button and a Your Security panel with a Manage 2FA methods button" loading="lazy">
+          <figcaption class="hand">the voter dashboard</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="voting-confirm.jpg" width="880" height="728" alt="Vote confirmation screen asking the voter to review their selection and tick a box before submitting the final vote" loading="lazy">
+          <figcaption class="hand">one last check before voting</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="voting-receipt.jpg" width="880" height="816" alt="Ballot submitted screen showing the selection, a timestamp and a receipt code" loading="lazy">
+          <figcaption class="hand">and a receipt code after</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="project lsl">
+      <p class="pull">No jumpscares.<br>No monsters.<br>Just <span class="hl">Jinxed.</span></p>
+      <div>
+        <h3>Last Seen Live</h3>
+        <p>A psychological mystery you play in the browser. A streamer called Jinxed went offline 21 days ago and nobody has heard from them since, apart from a few viewers who got anonymous emails. The archives are where you start looking. It isn't a traditional horror game, and every clue tells you a bit more about Jinxed.</p>
+        <p class="built"><b>Built with</b> HTML.</p>
+        <div class="plinks">
+          <a class="plink tlink" href="https://shabnamk-dev.github.io/last-seen-live" target="_blank" rel="noopener">Play it in your browser</a>
+          <a class="plink tlink" href="https://github.com/shabnamk-dev/last-seen-live" target="_blank" rel="noopener">Read the code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project echo">
+      <ul class="stickers" aria-label="The six emotions EchoCare detects">
+        <li>Happy</li><li>Sad</li><li>Angry</li><li>Fear</li><li>Disgust</li><li>Neutral</li>
+      </ul>
+      <div>
+        <h3>EchoCare</h3>
+        <p class="hand tagline">every voice has a story</p>
+        <p>An AI project that listens to a voice recording and works out how the speaker feels. Two machine learning models, an SVM and a CNN, sort speech into six emotions: happy, sad, angry, fear, disgust and neutral.</p>
+        <p class="dim">I'm still building this one. Model training, evaluation and the backend are done. Now I'm pulling everything together into a platform where you can analyse your own voice, explore the results and keep an emotion journal.</p>
+        <p class="built"><b>Built with</b> Python, FastAPI, PyTorch, Librosa, SVM, CNN and MongoDB.</p>
+        <a class="plink tlink" href="https://github.com/shabnamk-dev?tab=repositories" target="_blank" rel="noopener">See my repositories</a>
+      </div>
+    </article>
+
+    <article class="project ali">
+      <h3>Ali Constructions website</h3>
+      <p class="hand tagline">a site for my dad's business</p>
+      <p>A website for our family's interior design and custom furniture business, built for my father. It puts everything in one place: what the business does (interior design, space planning, custom furniture and renovation work), a gallery of photos from the team's projects, and contact details with a WhatsApp chat link so people can get in touch.</p>
+      <p class="dim">It's still a work in progress, and I'm building it with plain HTML, CSS and JavaScript.</p>
+      <p class="built"><b>Built with</b> HTML, CSS and JavaScript.</p>
+      <a class="plink tlink" href="https://shabnamk-dev.github.io/Ali-Constructions/" target="_blank" rel="noopener">Visit the site</a>
+    </article>
+
+    <div class="small">
+      <h3>Smaller things</h3>
+      <ul>
+        <li><b>FoodMap v2.</b> I joined an existing project, a real-time app that connects customers with local home chefs, to fix navigation bugs and add QR code and TOTP login. Vue 3, Node, Express, MongoDB and Socket.IO. <a class="tlink" href="https://github.com/shabnamk-dev/foodMap-v2" target="_blank" rel="noopener">Code</a></li>
+        <li><b>Tarang Group.</b> A live, responsive website for Tarang Group Hazaribagh, an NGO that supports orphaned and underprivileged children through education and cultural activities. Built with a team in HTML, CSS and JavaScript, and I worked on how the site collects data. <a class="tlink" href="https://taranggrouphazaribagh.in/" target="_blank" rel="noopener">Visit the site</a></li>
+        <li><b>Pulse Ring.</b> An experimental timing game for the browser, written in JavaScript. A white ring keeps moving and you have to stop it inside the yellow zone. You get three lives and a running score, so go for the best score you can. <a class="tlink" href="https://pulse-ring-black.vercel.app/" target="_blank" rel="noopener">Play it</a> or read the <a class="tlink" href="https://github.com/shabnamk-dev/Pulse_Ring" target="_blank" rel="noopener">code</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="games">
+    <h2>Games are next</h2>
+    <div class="games">
+      <p>I want to make games, and I'm starting with the part that fascinates me most: games that notice how you're playing and adjust, so they stay hard enough to be fun and fair enough to keep going.</p>
+      <p>I wrote a review paper on exactly that: <a class="tlink" href="https://doi.org/10.5281/zenodo.23119575" target="_blank" rel="noopener">Dynamic Difficulty Adjustment in Video Games: A Review of Approaches, Applications and Open Challenges</a> (Zenodo, 2026).</p>
+      <p class="muted">Last Seen Live and Pulse Ring were my first tries at making something playable in a browser, and you can play both from the links above. There will be more here soon.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>A bit about me</h2>
+    <div class="about">
+      <div>
+        <figure class="me">
+          <div class="me-photo"><img src="me.jpg" width="520" height="520" alt="Shabnam smiling, sitting on a low wall outdoors in a white coat"></div>
+          <figcaption class="hand">that's me!</figcaption>
+        </figure>
+        <p>I finished my B.Sc. in Computer Science with a 9.50/10 CGPA, and now I'm doing the honours degree. I like projects where security and usability have to share one screen, which is why the voting system took so much of my time.</p>
+        <p>I'm part of Women-in-Tech communities and I volunteer at departmental and college events.</p>
+        <div class="school">
+          <p><b>B.Sc. (Hons) Computer Science,</b> Ramnarain Ruia College, Matunga, Mumbai. Studying now.</p>
+          <p><b>B.Sc. Computer Science,</b> Guru Nanak Khalsa College, Matunga, Mumbai. Finished, 9.50/10 CGPA.</p>
+          <p><b>Certificates:</b> a 3-in-1 certification in DSA, advanced Python and Android app development, and a Data Structures and Algorithms course at ExcelR.</p>
+        </div>
+      </div>
+      <div>
+        <h3>What I work with</h3>
+        <ul class="skills">
+          <li><b>Languages</b><span>Python, Java, JavaScript (ES6+)</span></li>
+          <li><b>Backend</b><span>Flask, Express.js, REST APIs, Socket.IO, JSON</span></li>
+          <li><b>Frontend</b><span>React, Vue 3, HTML5, CSS3</span></li>
+          <li><b>Databases</b><span>MySQL, SQLite, MongoDB Atlas</span></li>
+          <li><b>Basics</b><span>OOP, data structures and algorithms, authentication, debugging</span></li>
+          <li><b>Tools</b><span>Git, GitHub, Postman</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Say <span class="uw">hi<svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><path class="scribble" d="M2 10 C 20 3, 36 16, 58 8 S 88 12, 98 5"/></svg></span>.</h2>
+    <div class="mailrow">
+      <code id="mailText">shabnamk1003@gmail.com</code>
+      <button class="copy" id="copyBtn" type="button">copy</button>
+    </div>
+    <p class="hand mailnote">email is the fastest way to reach me</p>
+    <div class="textlinks">
+      <a class="tlink" href="mailto:shabnamk1003@gmail.com">Open in my mail app</a>
+      <a class="tlink" href="https://github.com/shabnamk-dev" target="_blank" rel="noopener">GitHub</a>
+      <a class="tlink" href="https://www.linkedin.com/in/shabnam-khan-836602396/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 Shabnam Ali Ahmed Khan</span>
+    <span>Mumbai, India</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+
+  try {
+    var saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+
+  function effective() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  function syncLabel() {
+    var txt = effective() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    themeBtn.setAttribute('aria-label', txt);
+    themeBtn.setAttribute('title', txt);
+  }
+  syncLabel();
+  themeBtn.addEventListener('click', function () {
+    var next = effective() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
+    syncLabel();
+    if (window.__redrawGame) window.__redrawGame();
+  });
+
+  /* copy email */
+  var copyBtn = document.getElementById('copyBtn');
+  var mailText = document.getElementById('mailText');
+  function selectMail() {
+    var r = document.createRange(); r.selectNodeContents(mailText);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  copyBtn.addEventListener('click', function () {
+    var done = function () { copyBtn.textContent = 'copied!'; setTimeout(function () { copyBtn.textContent = 'copy'; }, 1600); };
+    try {
+      navigator.clipboard.writeText(mailText.textContent).then(done, function () { selectMail(); });
+    } catch (e) { selectMail(); }
+  });
+
+  /* mini-game: squash the bugs */
+  var cv = document.getElementById('game');
+  var ctx = cv.getContext('2d');
+  var stage = document.getElementById('stage');
+  var overlay = document.getElementById('gOverlay');
+  var startBtn = document.getElementById('gStart');
+  var elScore = document.getElementById('gScore');
+  var elTime = document.getElementById('gTime');
+  var elBest = document.getElementById('gBest');
+  var gTitle = document.getElementById('gTitle');
+  var gText = document.getElementById('gText');
+
+  var W = 0, H = 0, dpr = 1;
+  var running = false, last = 0, timeLeft = 20, spawnAcc = 0;
+  var score = 0, escaped = 0, best = 0;
+  var bugs = [], fx = [];
+  try { best = parseInt(localStorage.getItem('portfolio-bug-best') || '0', 10) || 0; } catch (e) {}
+  elBest.textContent = best;
+
+  function css(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
+
+  function resize() {
+    var r = stage.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function spawn() {
+    var r = 13 + Math.random() * 6;
+    var sp = 50 + Math.random() * 70 + (20 - timeLeft) * 3;
+    var a = Math.random() * Math.PI * 2;
+    bugs.push({
+      x: r + Math.random() * (W - 2 * r),
+      y: r + Math.random() * (H - 2 * r),
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      r: r, age: 0, life: 2.6
+    });
+  }
+
+  function drawBug(b) {
+    var ang = Math.atan2(b.vy, b.vx);
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(ang);
+    var fade = b.age > b.life - 0.7 ? 0.45 + 0.55 * Math.abs(Math.sin(b.age * 18)) : 1;
+    ctx.globalAlpha = fade;
+    ctx.strokeStyle = css('--fg'); ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+    for (var i = -1; i <= 1; i++) {
+      ctx.beginPath(); ctx.moveTo(i * 5, -b.r * 0.6); ctx.lineTo(i * 8, -b.r * 1.05); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(i * 5, b.r * 0.6); ctx.lineTo(i * 8, b.r * 1.05); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(b.r * 0.7, -3); ctx.lineTo(b.r * 1.3, -8); ctx.moveTo(b.r * 0.7, 3); ctx.lineTo(b.r * 1.3, 8); ctx.stroke();
+    ctx.fillStyle = css('--red');
+    ctx.beginPath(); ctx.ellipse(0, 0, b.r, b.r * 0.72, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = css('--bg');
+    ctx.beginPath(); ctx.arc(b.r * 0.35, -3, 2, 0, Math.PI * 2); ctx.arc(b.r * 0.35, 3, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = css('--bg'); ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = css('--line');
+    for (var x = 16; x < W; x += 24) {
+      for (var y = 16; y < H; y += 24) { ctx.fillRect(x, y, 2, 2); }
+    }
+    for (var i = 0; i < bugs.length; i++) drawBug(bugs[i]);
+    for (var j = 0; j < fx.length; j++) {
+      var f = fx[j];
+      ctx.globalAlpha = Math.max(0, 1 - f.t / 0.35);
+      ctx.strokeStyle = css('--red-text'); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(f.x, f.y, 6 + f.t * 80, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+  window.__redrawGame = draw;
+
+  function tick(t) {
+    if (!running) return;
+    var dt = Math.min((t - last) / 1000, 0.05); last = t;
+    timeLeft -= dt;
+    spawnAcc += dt;
+    var rate = Math.max(0.32, 0.8 - (20 - timeLeft) * 0.025);
+    if (spawnAcc > rate) { spawnAcc = 0; spawn(); }
+    for (var i = 0; i < bugs.length; i++) {
+      var b = bugs[i];
+      b.x += b.vx * dt; b.y += b.vy * dt; b.age += dt;
+      if (b.x < b.r || b.x > W - b.r) { b.vx *= -1; b.x = Math.min(Math.max(b.x, b.r), W - b.r); }
+      if (b.y < b.r || b.y > H - b.r) { b.vy *= -1; b.y = Math.min(Math.max(b.y, b.r), H - b.r); }
+    }
+    bugs = bugs.filter(function (b) { if (b.age > b.life) { escaped++; return false; } return true; });
+    fx.forEach(function (f) { f.t += dt; });
+    fx = fx.filter(function (f) { return f.t < 0.35; });
+    elTime.textContent = Math.max(0, timeLeft).toFixed(1);
+    draw();
+    if (timeLeft <= 0) { finish(); return; }
+    requestAnimationFrame(tick);
+  }
+
+  function start() {
+    bugs = []; fx = []; score = 0; escaped = 0; timeLeft = 20; spawnAcc = 0;
+    elScore.textContent = '0'; elTime.textContent = '20.0';
+    overlay.hidden = true; running = true;
+    last = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  function finish() {
+    running = false; bugs = []; fx = [];
+    elTime.textContent = '0.0';
+    var isBest = score > best;
+    if (isBest) {
+      best = score; elBest.textContent = best;
+      try { localStorage.setItem('portfolio-bug-best', String(best)); } catch (e) {}
+    }
+    gTitle.textContent = isBest && score > 0 ? 'New best: ' + score : 'You squashed ' + score;
+    gText.textContent = escaped + ' got away. Again?';
+    startBtn.textContent = 'Play again';
+    overlay.hidden = false;
+    draw();
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    if (!running) return;
+    var rect = cv.getBoundingClientRect();
+    var px = e.clientX - rect.left, py = e.clientY - rect.top;
+    for (var i = bugs.length - 1; i >= 0; i--) {
+      var b = bugs[i];
+      var dx = px - b.x, dy = py - b.y;
+      if (dx * dx + dy * dy <= (b.r + 10) * (b.r + 10)) {
+        bugs.splice(i, 1); score++; elScore.textContent = score;
+        fx.push({ x: b.x, y: b.y, t: 0 });
+        break;
+      }
+    }
+  });
+
+  startBtn.addEventListener('click', start);
+  window.addEventListener('resize', resize);
+  resize();
+})();
+</script>
+
+</body></html>
